@@ -1,0 +1,208 @@
+.system-diagram {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  --diagram-background: #111510;
+  --diagram-line: #a2b09b;
+  --diagram-pending: #efc47d;
+}
+
+.diagram-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.diagram-legend li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.diagram-legend li::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--node-border);
+  border-radius: 3px;
+  background: var(--node-fill);
+}
+
+.diagram-flow {
+  min-width: 0;
+  padding: clamp(12px, 2vw, 20px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--diagram-background);
+}
+
+.diagram-flow > p,
+.diagram-connections {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.diagram-flow-chart {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 10px auto 0;
+  overflow: visible;
+}
+
+.diagram-flow-chart text {
+  text-anchor: middle;
+  font-family: var(--sans);
+}
+
+.diagram-node--actor {
+  --node-fill: #282037;
+  --node-border: #b99be0;
+}
+
+.diagram-node--application {
+  --node-fill: #192933;
+  --node-border: #87b8db;
+}
+
+.diagram-node--compute {
+  --node-fill: #2d2b1d;
+  --node-border: #c4b576;
+}
+
+.diagram-node--storage {
+  --node-fill: #182b23;
+  --node-border: #82c8a2;
+}
+
+.diagram-node--annotation {
+  --node-fill: #272a26;
+  --node-border: #a2b09b;
+}
+
+.diagram-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.diagram-node rect {
+  fill: var(--node-fill);
+  stroke: var(--node-border);
+  stroke-width: 1;
+}
+
+.diagram-node:hover rect,
+.diagram-node:focus-visible rect {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.diagram-node-title {
+  fill: var(--text-h);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.diagram-node[href] .diagram-node-title {
+  fill: var(--accent);
+}
+
+.diagram-node-subtitle {
+  fill: var(--text-muted);
+  font-size: 12px;
+}
+
+.diagram-replicas rect {
+  fill: var(--surface);
+  stroke: var(--diagram-line);
+}
+
+.diagram-replicas text {
+  fill: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.diagram-replicas .diagram-replicas-subtitle {
+  fill: var(--text-muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.diagram-edge {
+  --edge-color: var(--diagram-line);
+}
+
+.diagram-edge--pending {
+  --edge-color: var(--diagram-pending);
+}
+
+.diagram-edge path {
+  fill: none;
+  stroke: var(--edge-color);
+  stroke-width: 1.5;
+}
+
+.diagram-edge--pending path {
+  stroke-dasharray: 5 4;
+}
+
+.diagram-edge text {
+  fill: var(--edge-color);
+  stroke: var(--diagram-background);
+  stroke-width: 5;
+  paint-order: stroke;
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.diagram-arrow {
+  fill: var(--diagram-line);
+}
+
+.diagram-pending {
+  fill: var(--diagram-pending);
+}
+
+.diagram-connections summary {
+  width: fit-content;
+  cursor: pointer;
+}
+
+.diagram-connections ul {
+  padding-left: 24px;
+  margin-bottom: 0;
+}
+
+.diagram-dialog {
+  width: min(440px, calc(100% - 32px));
+  padding: 24px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+}
+
+.diagram-dialog::backdrop {
+  background: rgb(0 0 0 / 72%);
+}
+
+.diagram-dialog p {
+  margin: 12px 0 20px;
+}
+
+.diagram-dialog button {
+  padding: 8px 16px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}

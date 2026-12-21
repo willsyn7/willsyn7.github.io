@@ -1,15 +1,21 @@
+import { portfolioRoutes } from './routes'
+
+export const osAnalyticsName = 'OS Labs (OS Analytics)'
+
 export interface Project {
   id: string
   name: string
   description: string
   technologies: string[]
   link: string
+  portfolioHref?: string
 }
 
 export const projects: Project[] = [
   {
     id: 'project-1',
-    name: 'OS Analytics',
+    name: osAnalyticsName,
+    portfolioHref: portfolioRoutes['os-analytics'],
     description:
       'Open source micro-interactions analytics tool. Integrated AWS Bedrock to automate clickstream insights and built a lightweight React telemetry SDK.',
     technologies: [
