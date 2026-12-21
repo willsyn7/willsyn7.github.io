@@ -35,10 +35,10 @@ export default function Sidebar({ route }: { route: PortfolioRoute }) {
         </address>
       </section>
       <nav className="sidebar-resumes" aria-label="Résumé downloads">
-        <a href={`${import.meta.env.BASE_URL}resumes/Naing.Saw.Resume.FS.pdf`} download>
+        <a href={`${import.meta.env.BASE_URL}resumes/Saw.Naing.Resume.FS.pdf`} download>
           Full Stack Résumé
         </a>
-        <a href={`${import.meta.env.BASE_URL}resumes/Naing.Saw.Resume.BE.pdf`} download>
+        <a href={`${import.meta.env.BASE_URL}resumes/Saw.Naing.Resume.BE.pdf`} download>
           Backend Résumé
         </a>
       </nav>
