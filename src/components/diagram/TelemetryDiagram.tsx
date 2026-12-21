@@ -49,7 +49,6 @@ export default function TelemetryDiagram() {
       <p role="status"><strong>Simulation.</strong> {scenario.note} PostgreSQL write latency: {scenario.write} ms.</p>
       <div className="telemetry-scroll" tabIndex={0} role="region" aria-label="Scrollable telemetry architecture diagram">
         <svg viewBox="0 0 1190 718" role="img" aria-labelledby={`${id}-title`} aria-describedby={`${id}-description`}>
-          <desc id={`${id}-description`}>Client SDK traffic goes through a load balancer to healthy Go replicas. Each endpoint responds independently of its in-memory queue, worker pool, and shared database writes. Prometheus scrapes both replicas and their host exporters. Grafana queries Prometheus, which sends alerts through Alertmanager to Slack and SMS.</desc>
           <defs>{Object.entries(colors).map(([kind, color]) => (
             <marker key={kind} id={`${id}-${kind}`} viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M0 0 L8 4 L0 8 Z" fill={color} />
@@ -103,6 +102,7 @@ export default function TelemetryDiagram() {
           <text className="telemetry-detail" x="535" y="574">Firing alert</text>
         </svg>
       </div>
+      <p id={`${id}-description`}>Client SDK traffic goes through a load balancer to healthy Go replicas. Each endpoint responds independently of its in-memory queue, worker pool, and shared PostgreSQL writes. Prometheus scrapes both replicas and their host exporters. Grafana queries Prometheus, and Alertmanager routes alerts to Slack and SMS.</p>
       <ul className="telemetry-legend" aria-label="Traffic types">
         {([['http', 'HTTP request / response'], ['async', 'Asynchronous processing'], ['write', 'Database writes'], ['monitor', 'Monitoring traffic']] as const).map(([type, label]) => (
           <li key={type}><span style={{ color: colors[type] }}>→</span> {label}</li>

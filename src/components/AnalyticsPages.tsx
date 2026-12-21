@@ -1,7 +1,8 @@
 import { osAnalyticsContributions, osAnalyticsDiagram } from '../data/osAnalytics'
 import type { OSAnalyticsContribution } from '../data/osAnalytics'
 import { osAnalyticsName } from '../data/projects'
-import { portfolioRoutes } from '../data/routes'
+import { getFeatureDiagram } from '../data/portfolioPages'
+import { diagramAnchors, portfolioRoutes } from '../data/routes'
 import BedrockDiagram from './diagram/BedrockDiagram'
 import SystemDiagram from './diagram/SystemDiagram'
 import TelemetryDiagram from './diagram/TelemetryDiagram'
@@ -9,24 +10,29 @@ import TelemetryDiagram from './diagram/TelemetryDiagram'
 export function OSAnalyticsPage() {
   return (
     <main className="portfolio-page">
-      <nav aria-label="Portfolio"><a href={portfolioRoutes.home}>Portfolio home</a></nav>
-      <header className="portfolio-page-intro">
-        <h1 tabIndex={-1}>{osAnalyticsName}</h1>
-        <p>We provide open-source web analytics for small development teams building with React. Our Go ingestion service receives telemetry requests and writes the events to Supabase PostgreSQL. Our Node.js backend uses Express.js to handle the rest of the application, including authentication and dashboard analytics.</p>
-      </header>
+      <div className="portfolio-overview">
+        <div className="overview-columns">
+          <header className="portfolio-page-intro">
+            <h1 tabIndex={-1}>{osAnalyticsName}</h1>
+            <p>We provide open-source web analytics for small development teams building with React. Our Go ingestion service receives telemetry requests and writes the events to Supabase PostgreSQL. Our Node.js backend uses Express.js to handle the rest of the application, including authentication and dashboard analytics.</p>
+          </header>
 
-      <section aria-labelledby="core-features-title" className="portfolio-page-intro">
-        <h2 id="core-features-title">Core Features</h2>
-        <ul>
-          {osAnalyticsContributions.map(({ href, title }) => (
-            <li key={href}><a className="portfolio-feature-link" href={href}>{title}</a></li>
-          ))}
-        </ul>
-      </section>
+          <section aria-labelledby="core-features-title" className="overview-aside portfolio-page-intro">
+            <h2 id="core-features-title">Core Features</h2>
+            <ul>
+              {osAnalyticsContributions.map(({ href, title }) => (
+                <li key={href}><a className="portfolio-feature-link" href={href}>{title}</a></li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      </div>
 
-      <section aria-labelledby="architecture-title" className="portfolio-page-intro">
+      <section id={diagramAnchors.system} aria-labelledby="architecture-title" className="portfolio-page-intro diagram-anchor" tabIndex={-1}>
         <h2 id="architecture-title">System architecture</h2>
-        <p>Select a component for details or to open its feature walkthrough.</p>
+        <p><strong>Event ingestion.</strong> The browser SDK sends telemetry through a load balancer to two Go ingestion instances on AWS EC2. Each instance validates and queues events independently, then writes batches to shared Supabase PostgreSQL. The Go ingestion node opens the <a href={portfolioRoutes['go-ingestion']}>Go data ingestion walkthrough</a>.</p>
+        <p><strong>Dashboard requests.</strong> The React dashboard is hosted on AWS S3 and sends read requests through an AWS load balancer to one of two Node.js and Express API replicas. The API reads cached statistics from Redis and falls back to PostgreSQL aggregation on a cache miss. The Redis node opens the <a href={portfolioRoutes['redis-caching']}>Redis caching walkthrough</a>.</p>
+        <p><strong>Summaries and monitoring.</strong> The Amazon Bedrock node opens the <a href={portfolioRoutes['bedrock-summarization']}>AI summarization walkthrough</a>. Prometheus collects metrics and Grafana displays them. The <a href={portfolioRoutes['redis-observability']}>Redis monitoring</a> and <a href={portfolioRoutes['authentication-middleware']}>authentication middleware</a> walkthroughs are also available from Core Features.</p>
         <SystemDiagram data={osAnalyticsDiagram} />
       </section>
     </main>
@@ -34,12 +40,9 @@ export function OSAnalyticsPage() {
 }
 
 export function OSAnalyticsContributionPage({ contribution }: { contribution: OSAnalyticsContribution }) {
+  const diagram = getFeatureDiagram(contribution)
   return (
     <main className="portfolio-page">
-      <nav aria-label="Portfolio">
-        <a href={portfolioRoutes.home}>Portfolio home</a>
-        <a href={portfolioRoutes['os-analytics']}>OS Analytics architecture</a>
-      </nav>
       <header className="portfolio-page-intro">
         <h1 tabIndex={-1}>{contribution.title}</h1>
         <p>{contribution.summary}</p>
@@ -51,9 +54,13 @@ export function OSAnalyticsContributionPage({ contribution }: { contribution: OS
       <section className="portfolio-page-intro">
         <h2>Solution</h2>
         <p>{contribution.solution}</p>
-        {contribution.href === portfolioRoutes['go-ingestion'] && <TelemetryDiagram />}
-        {contribution.href === portfolioRoutes['bedrock-summarization'] && <BedrockDiagram />}
-        {contribution.diagram && <SystemDiagram data={contribution.diagram} />}
+        {diagram && (
+          <div id={diagramAnchors.feature} className="diagram-anchor" tabIndex={-1}>
+            {diagram === 'telemetry' ? <TelemetryDiagram />
+              : diagram === 'bedrock' ? <BedrockDiagram />
+                : <SystemDiagram data={diagram} />}
+          </div>
+        )}
         {contribution.sequence && (
           <section className="portfolio-page-intro" aria-label="Authentication flow">
             <h3>Authentication flow</h3>

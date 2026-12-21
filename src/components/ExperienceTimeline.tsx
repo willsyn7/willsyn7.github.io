@@ -1,6 +1,8 @@
 import { line, symbol, symbolCircle, symbolDiamond } from 'd3-shape'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { projects } from '../data/projects'
+import { education } from '../data/education'
+import { portfolioRoutes } from '../data/routes'
 
 const osAnalytics = projects.find((project) => project.id === 'project-1')
 const drawRail = line<[number, number]>()
@@ -70,12 +72,13 @@ export default function ExperienceTimeline() {
             </li>
           )}
           <li>
-            <time className="experience-date" dateTime="2023">Graduated in 2023</time>
+            <time className="experience-date" dateTime={education.graduation}>Graduated in {education.graduation}</time>
             <span className="experience-marker-anchor" data-timeline-marker="milestone" aria-hidden="true" />
             <div className="experience-entry">
-              <h3>Syracuse University</h3>
-              <p>School of Information Studies · Syracuse</p>
-              <p>B.S. in Information Management, concentration in Information Security</p>
+              <h3>{education.university}</h3>
+              <p>{education.school} · {education.location}</p>
+              <p>{education.degree}</p>
+              <a className="portfolio-feature-link" href={portfolioRoutes.education}>View education</a>
             </div>
           </li>
         </ol>

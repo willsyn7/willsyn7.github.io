@@ -52,7 +52,7 @@ const summarizationNodes = {
     description: 'Supplies averages and column sums from web analytics, browser data, telemetry, and referral data.',
   },
   preparation: {
-    title: 'Payload preparation', subtitle: 'Validate JSON and compress', kind: 'compute',
+    title: 'Payload preparation', subtitle: 'Validate and compress', kind: 'compute',
     description: 'Validates the JSON payload and compresses the analytics statistics before sending them to Amazon Bedrock.',
   },
   bedrock: {
@@ -60,7 +60,7 @@ const summarizationNodes = {
     description: 'Receives the prepared statistics and generates a summary in a fixed structure.',
   },
   summary: {
-    title: 'Structured summary', kind: 'annotation',
+    title: 'Structured output', kind: 'annotation',
     description: 'The generated summary follows a fixed structure so the output is consistent across requests.',
   },
 } satisfies Record<string, DiagramNode>

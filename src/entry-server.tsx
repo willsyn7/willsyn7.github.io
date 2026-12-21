@@ -2,16 +2,15 @@ import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import { Provider } from 'react-redux'
 import App from './App'
-import { getPortfolioTitle } from './data/portfolioPages'
-import { portfolioRoutes } from './data/routes'
+import { getPortfolioMetadata, publishedRoutes } from './data/portfolioPages'
 import type { PortfolioRoute } from './data/routes'
 import { store } from './store/store'
 
-export const routes = Object.values(portfolioRoutes)
+export const routes = publishedRoutes
 
 export function render(route: PortfolioRoute) {
   return {
-    title: getPortfolioTitle(route),
+    ...getPortfolioMetadata(route),
     markup: renderToString(
       <StrictMode>
         <Provider store={store}>

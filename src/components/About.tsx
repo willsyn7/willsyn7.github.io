@@ -1,7 +1,7 @@
 export default function About() {
   return (
-    <section className="about" aria-label="About">
-      <h2>About</h2>
+    <section className="about" aria-labelledby="professional-summary">
+      <h2 id="professional-summary">Professional Summary</h2>
       <p>
         I am a backend/full-stack software engineer focused on building
         high-performance distributed systems, reliable APIs, and intuitive

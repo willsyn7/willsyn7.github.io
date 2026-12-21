@@ -1,16 +1,18 @@
 import { skills } from '../data/skills'
+import { portfolioRoutes } from '../data/routes'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import { toggleSkill } from '../store/projectsSlice'
 
-export default function SkillButtons() {
+export default function SkillButtons({ filtersProjects }: { filtersProjects: boolean }) {
   const dispatch = useAppDispatch()
   const selectedSkills = useAppSelector((state) => state.projects.selectedSkills)
 
   return (
-    <div className="core-skills">
-      <h2>Core Skills</h2>
+    <section className="sidebar-section" aria-labelledby="core-skills-title">
+      <h2 id="core-skills-title">Core Skills</h2>
       <div className="skills-row">
         {skills.map((skill) => {
+          if (!filtersProjects) return <span key={skill} className="skill-label">{skill}</span>
           const isSelected = selectedSkills.includes(skill)
           return (
             <button
@@ -18,20 +20,15 @@ export default function SkillButtons() {
               type="button"
               className={'skill-button' + (isSelected ? ' skill-button--active' : '')}
               aria-pressed={isSelected}
+              aria-controls="project-results"
               onClick={() => dispatch(toggleSkill(skill))}
             >
-              <span className="coffee-cup-wrap" aria-hidden="true">
-                <span className="steam" />
-                <span className="coffee-handle" />
-                <span className="coffee-cup">
-                  <span className="coffee-fill" />
-                </span>
-              </span>
-              <span className="skill-label">{skill}</span>
+              {skill}
             </button>
           )
         })}
       </div>
-    </div>
+      <a className="sidebar-projects-link portfolio-feature-link" href={filtersProjects ? '#projects' : portfolioRoutes.projects}>View projects</a>
+    </section>
   )
 }

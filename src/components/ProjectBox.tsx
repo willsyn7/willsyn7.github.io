@@ -1,3 +1,4 @@
+import { getProjectPageHref } from '../data/projects'
 import type { Project } from '../data/projects'
 import { GitHubIcon } from './icons'
 
@@ -8,39 +9,30 @@ interface ProjectBoxProps {
 }
 
 export default function ProjectBox({ project, expanded, onToggle }: ProjectBoxProps) {
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault()
-      onToggle()
-    }
-  }
-
   return (
-    <div
-      className={'project-box' + (expanded ? ' project-box--active' : '')}
-      role="button"
-      tabIndex={0}
-      aria-expanded={expanded}
-      onClick={onToggle}
-      onKeyDown={handleKeyDown}
-    >
+    <article id={project.id} className={'project-box' + (expanded ? ' project-box--active' : '')}>
       <a
         className="project-github-link"
         href={project.link}
         target="_blank"
         rel="noreferrer"
         aria-label={`View ${project.name} on GitHub`}
-        onClick={(e) => e.stopPropagation()}
       >
         <GitHubIcon />
       </a>
-      <h3>{project.name}</h3>
-      <p>{project.description}</p>
+      <div className="project-copy">
+        <h3><a className="portfolio-feature-link" href={getProjectPageHref(project)}>{project.name}</a></h3>
+        <p>{project.description}</p>
+        <button className="project-preview-toggle" type="button" aria-expanded={expanded}
+          aria-label={`${expanded ? 'Hide' : 'Show'} preview for ${project.name}`} onClick={onToggle}>
+          {expanded ? 'Hide preview' : 'Show preview'}
+        </button>
+      </div>
       <ul className="tech-list">
         {project.technologies.map((tech) => (
           <li key={tech}>{tech}</li>
         ))}
       </ul>
-    </div>
+    </article>
   )
 }

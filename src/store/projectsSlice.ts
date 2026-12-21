@@ -14,6 +14,10 @@ const projectsSlice = createSlice({
   name: 'projects',
   initialState,
   reducers: {
+    setProjectSkills(state, action: PayloadAction<string[]>) {
+      state.selectedSkills = action.payload
+      state.expandedProjectId = null
+    },
     toggleExpanded(state, action: PayloadAction<string>) {
       state.expandedProjectId =
         state.expandedProjectId === action.payload ? null : action.payload
@@ -30,5 +34,5 @@ const projectsSlice = createSlice({
   },
 })
 
-export const { toggleExpanded, toggleSkill } = projectsSlice.actions
+export const { setProjectSkills, toggleExpanded, toggleSkill } = projectsSlice.actions
 export default projectsSlice.reducer

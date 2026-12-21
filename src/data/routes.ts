@@ -1,5 +1,9 @@
 export const portfolioRoutes = {
   home: '/',
+  projects: '/projects/',
+  education: '/education/',
+  terminal: '/terminal/',
+  documentation: '/documentation/',
   'os-analytics': '/os-analytics/',
   'go-ingestion': '/os-analytics/go-ingestion/',
   'bedrock-summarization': '/os-analytics/bedrock-summarization/',
@@ -8,10 +12,6 @@ export const portfolioRoutes = {
   'authentication-middleware': '/os-analytics/authentication-middleware/',
 } as const
 
-export type PortfolioRoute = (typeof portfolioRoutes)[keyof typeof portfolioRoutes]
+export const diagramAnchors = { system: 'system-architecture', feature: 'feature-diagram' } as const
 
-export function matchPortfolioRoute(path: string) {
-  const directory = path.replace(/\/index\.html$/, '/')
-  const normalized = directory.endsWith('/') ? directory : `${directory}/`
-  return Object.values(portfolioRoutes).find((route) => route === normalized)
-}
+export type PortfolioRoute = (typeof portfolioRoutes)[keyof typeof portfolioRoutes] | `/projects/${string}/`

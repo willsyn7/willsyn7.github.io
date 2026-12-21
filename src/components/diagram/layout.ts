@@ -12,7 +12,7 @@ export interface Bounds {
   height: number
 }
 
-export function layoutFlow(stages: DiagramFlow['stages'], vertical: boolean) {
+export function layoutFlow(stages: DiagramFlow['stages'], vertical: boolean, horizontalGap = 100) {
   const nodes = new Map<string, Bounds>()
   const groups = new Map<string, Bounds>()
   let offset = padding
@@ -41,7 +41,7 @@ export function layoutFlow(stages: DiagramFlow['stages'], vertical: boolean) {
     })
 
     extent = offset + (vertical ? stageHeight : stageWidth) + padding
-    offset = extent - padding + (vertical ? 64 : 100)
+    offset = extent - padding + (vertical ? 64 : horizontalGap)
   }
 
   return { nodes, groups, width: vertical ? 320 : extent, height: vertical ? extent : 150 }
