@@ -1,8 +1,9 @@
+import { Link } from 'react-router'
 import { osAnalyticsContributions, osAnalyticsDiagram } from '../data/osAnalytics'
 import type { OSAnalyticsContribution } from '../data/osAnalytics'
 import { osAnalyticsName } from '../data/projects'
 import { getFeatureDiagram } from '../data/portfolioPages'
-import { diagramAnchors, portfolioRoutes } from '../data/routes'
+import { diagramAnchors } from '../data/routes'
 import BedrockDiagram from './diagram/BedrockDiagram'
 import SystemDiagram from './diagram/SystemDiagram'
 import TelemetryDiagram from './diagram/TelemetryDiagram'
@@ -21,7 +22,7 @@ export function OSAnalyticsPage() {
             <h2 id="core-features-title">Core Features</h2>
             <ul>
               {osAnalyticsContributions.map(({ href, title }) => (
-                <li key={href}><a className="portfolio-feature-link" href={href}>{title}</a></li>
+                <li key={href}><Link className="portfolio-feature-link" to={href}>{title}</Link></li>
               ))}
             </ul>
           </section>
@@ -30,9 +31,6 @@ export function OSAnalyticsPage() {
 
       <section id={diagramAnchors.system} aria-labelledby="architecture-title" className="portfolio-page-intro diagram-anchor" tabIndex={-1}>
         <h2 id="architecture-title">System architecture</h2>
-        <p><strong>Event ingestion.</strong> The browser SDK sends telemetry through a load balancer to two Go ingestion instances on AWS EC2. Each instance validates and queues events independently, then writes batches to shared Supabase PostgreSQL. The Go ingestion node opens the <a href={portfolioRoutes['go-ingestion']}>Go data ingestion walkthrough</a>.</p>
-        <p><strong>Dashboard requests.</strong> The React dashboard is hosted on AWS S3 and sends read requests through an AWS load balancer to one of two Node.js and Express API replicas. The API reads cached statistics from Redis and falls back to PostgreSQL aggregation on a cache miss. The Redis node opens the <a href={portfolioRoutes['redis-caching']}>Redis caching walkthrough</a>.</p>
-        <p><strong>Summaries and monitoring.</strong> The Amazon Bedrock node opens the <a href={portfolioRoutes['bedrock-summarization']}>AI summarization walkthrough</a>. Prometheus collects metrics and Grafana displays them. The <a href={portfolioRoutes['redis-observability']}>Redis monitoring</a> and <a href={portfolioRoutes['authentication-middleware']}>authentication middleware</a> walkthroughs are also available from Core Features.</p>
         <SystemDiagram data={osAnalyticsDiagram} />
       </section>
     </main>

@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import type { Project } from '../data/projects'
 
 export default function ProjectDetail({ project }: { project: Project }) {
@@ -10,7 +11,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
           <li key={tech}>{tech}</li>
         ))}
       </ul>
-      {project.portfolioHref && <p><a className="portfolio-feature-link" href={project.portfolioHref}>View system architecture</a></p>}
+      {project.portfolioHref && <p><Link className="portfolio-feature-link" to={project.portfolioHref}>View system architecture</Link></p>}
       <a href={project.link} target="_blank" rel="noreferrer">
         View project
       </a>

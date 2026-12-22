@@ -1,3 +1,4 @@
+import { StaticRouter } from 'react-router'
 import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import { Provider } from 'react-redux'
@@ -14,7 +15,9 @@ export function render(route: PortfolioRoute) {
     markup: renderToString(
       <StrictMode>
         <Provider store={store}>
-          <App route={route} />
+          <StaticRouter location={route}>
+            <App />
+          </StaticRouter>
         </Provider>
       </StrictMode>,
     ),

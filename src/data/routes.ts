@@ -1,5 +1,7 @@
 export const portfolioRoutes = {
   home: '/',
+  hobbies: '/hobbies/',
+  games: '/favorite-games/',
   projects: '/projects/',
   education: '/education/',
   terminal: '/terminal/',

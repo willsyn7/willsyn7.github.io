@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { useEffect, useRef } from 'react'
 import SocialLinks from './SocialLinks'
 import SkillButtons from './SkillButtons'
@@ -25,7 +26,7 @@ export default function Sidebar({ route }: { route: PortfolioRoute }) {
         <div className="profile-photo">
           <img src={profilePhoto} alt="" width="64" height="64" />
         </div>
-        {home ? <h1>Saw Yan Naing</h1> : <p><a href={portfolioRoutes.home}>Saw Yan Naing</a></p>}
+        {home ? <h1>Saw Yan Naing</h1> : <p><Link to={portfolioRoutes.home}>Saw Yan Naing</Link></p>}
       </header>
       <section className="sidebar-section" aria-labelledby="contact-title">
         <h2 id="contact-title">Contact</h2>
@@ -46,7 +47,7 @@ export default function Sidebar({ route }: { route: PortfolioRoute }) {
         <summary>Pages and project filters</summary>
         <div className="sidebar-menu">
           <nav className="sidebar-nav" aria-label="Portfolio pages">
-            <a href={portfolioRoutes.documentation} aria-current={route === portfolioRoutes.documentation ? 'page' : undefined}>Documentation</a>
+            <Link to={portfolioRoutes.documentation} aria-current={route === portfolioRoutes.documentation ? 'page' : undefined}>Documentation</Link>
           </nav>
           <SkillButtons filtersProjects={home || route === portfolioRoutes.projects} />
         </div>

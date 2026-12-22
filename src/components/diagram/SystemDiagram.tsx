@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { linkHorizontal, linkVertical } from 'd3-shape'
 import { useEffect, useId, useRef, useState } from 'react'
 import type { DiagramData, DiagramFlow, DiagramNode } from './diagramTypes'
@@ -39,9 +40,9 @@ function NodeCard({ node, bounds, onSelect, selected, detailsId }: {
   const label = node.subtitle ? `${node.title}, ${node.subtitle}` : node.title
 
   return node.href ? (
-    <a className={className} href={node.href} aria-label={`Open ${node.title}`}>
+    <Link className={className} to={node.href} aria-label={`Open ${node.title}`}>
       {graphic}
-    </a>
+    </Link>
   ) : (
     <g
       className={className}

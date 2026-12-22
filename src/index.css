@@ -59,6 +59,14 @@ body {
   object-fit: cover;
 }
 
+.home-profile {
+  --timeline-gutter: 22px;
+  display: grid;
+  gap: 32px;
+  max-width: calc(65ch + var(--timeline-gutter));
+  padding-left: var(--timeline-gutter);
+}
+
 .experience-timeline {
   position: relative;
   margin-top: 16px;
@@ -71,17 +79,16 @@ body {
 }
 
 .experience-timeline li {
+  position: relative;
   display: grid;
-  grid-template-areas: 'date marker entry';
-  grid-template-columns: 10rem 20px minmax(0, 1fr);
-  align-items: start;
-  column-gap: 18px;
+  gap: 4px;
   padding: 12px 0;
 }
 
 .experience-rail {
   position: absolute;
   inset: 0;
+  overflow: visible;
   width: 100%;
   height: 100%;
   pointer-events: none;
@@ -104,18 +111,19 @@ body {
 }
 
 .experience-marker-anchor {
-  grid-area: marker;
+  position: absolute;
+  left: calc(8px - var(--timeline-gutter));
+  top: 12px;
+  width: 0;
   height: 1.28rem;
 }
 
 .experience-date {
-  grid-area: date;
   color: var(--accent);
   font: 0.8rem/1.6 var(--mono);
 }
 
 .experience-entry {
-  grid-area: entry;
   display: grid;
   justify-items: start;
   gap: 4px;
@@ -127,17 +135,7 @@ body {
 
 .experience-entry .experience-summary {
   margin: 4px 0;
-  max-width: 65ch;
   color: var(--text);
-}
-
-@media (max-width: 600px) {
-  .experience-timeline li {
-    grid-template-areas: 'marker date' '. entry';
-    grid-template-columns: 20px minmax(0, 1fr);
-    column-gap: 10px;
-    row-gap: 4px;
-  }
 }
 
 a {
@@ -523,7 +521,6 @@ main {
 }
 
 .portfolio-page-intro > p,
-.about > p,
 .project-copy > p,
 .project-detail > p,
 .terminal-entry > p {
@@ -804,5 +801,29 @@ main {
 
 .project-preview-toggle:hover,
 .project-preview-toggle:focus-visible {
+  color: var(--accent);
+}
+
+.game-genres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 28px;
+  max-width: 44rem;
+}
+
+.game-genres h2 {
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.interest-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.interest-list li::marker {
   color: var(--accent);
 }

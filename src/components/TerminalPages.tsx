@@ -1,3 +1,4 @@
+import { Link, useNavigate } from 'react-router'
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, FormEvent, KeyboardEvent, PointerEvent } from 'react'
 import { portfolioRoutes } from '../data/routes'
@@ -18,8 +19,8 @@ function FeatureReference() {
     <ul className="terminal-feature-list">
       {terminalFeatures.map(({ title, commandName, href, diagramHref }) => (
         <li key={href}>
-          <a href={href}>{title}</a> <code>{commandName}</code>
-          {diagramHref && <a href={diagramHref} aria-label={`Diagram for ${title}`}>Diagram</a>}
+          <Link to={href}>{title}</Link> <code>{commandName}</code>
+          {diagramHref && <Link to={diagramHref} aria-label={`Diagram for ${title}`}>Diagram</Link>}
         </li>
       ))}
     </ul>
@@ -60,6 +61,7 @@ function saveDock(mode: DockMode, height: number, records: TerminalRecords) {
 }
 
 export function TerminalDock({ openInitially }: { openInitially: boolean }) {
+  const navigate = useNavigate()
   const [mode, setMode] = useState<DockMode>(openInitially ? 'open' : 'collapsed')
   const [height, setHeight] = useState(defaultHeight)
   const [viewportHeight, setViewportHeight] = useState(860)
@@ -78,10 +80,8 @@ export function TerminalDock({ openInitially }: { openInitially: boolean }) {
     try {
       const saved = JSON.parse(sessionStorage.getItem(terminalStorageKey) ?? 'null') as Partial<DockPreferences> | null
       if (saved) {
-        if (!openInitially) {
-          if (saved.mode === 'open' || saved.mode === 'collapsed' || saved.mode === 'closed') setMode(saved.mode)
-          else if (saved.minimized === false) setMode('open')
-        }
+        if (saved.mode === 'open' || saved.mode === 'collapsed' || saved.mode === 'closed') setMode(saved.mode)
+        else if (saved.minimized === false) setMode('open')
         if (typeof saved.height === 'number' && Number.isFinite(saved.height)) setHeight(saved.height)
         const history = readCommands(saved.history)
         setRecords({ history, transcript: Array.isArray(saved.transcript) ? readCommands(saved.transcript) : history })
@@ -90,6 +90,10 @@ export function TerminalDock({ openInitially }: { openInitially: boolean }) {
       // Keep the terminal usable when session storage is unavailable.
     }
     setStorageReady(true)
+  }, [])
+
+  useEffect(() => {
+    if (openInitially) setMode('open')
   }, [openInitially])
 
   useEffect(() => {
@@ -183,8 +187,7 @@ export function TerminalDock({ openInitially }: { openInitially: boolean }) {
     setCommand('')
     setRecords(next)
     if (result.kind === 'navigate') {
-      saveDock(mode, height, next)
-      window.location.assign(result.href)
+      navigate(result.href)
     } else {
       input.current?.focus()
     }
@@ -228,12 +231,12 @@ export function TerminalDock({ openInitially }: { openInitially: boolean }) {
                   {result.kind === 'help' && <CommandReference />}
                   {result.kind === 'features' && <FeatureReference />}
                   {result.kind === 'message' && <p>{result.text}</p>}
-                  {result.kind === 'navigate' && <p>Opened <a href={result.href}>{result.href}</a></p>}
+                  {result.kind === 'navigate' && <p>Opened <Link to={result.href}>{result.href}</Link></p>}
                   {result.kind === 'skill' && (
                     <>
-                      <p><a href={result.href}>Open Projects filtered by {result.skill}</a></p>
+                      <p><Link to={result.href}>Open Projects filtered by {result.skill}</Link></p>
                       <ul className="terminal-feature-list">
-                        {result.projects.map(({ title, href }) => <li key={href}><a href={href}>{title}</a></li>)}
+                        {result.projects.map(({ title, href }) => <li key={href}><Link to={href}>{title}</Link></li>)}
                       </ul>
                     </>
                   )}
@@ -258,9 +261,9 @@ export function TerminalPage() {
     <main className="portfolio-page">
       <header className="portfolio-page-intro">
         <h1>OS Analytics Terminal</h1>
-        <p>Use the panel at the bottom of the page to open walkthroughs, view diagrams, or find projects by skill. <a href={portfolioRoutes.documentation}>Read the command documentation</a>.</p>
+        <p>Use the panel at the bottom of the page to open walkthroughs, view diagrams, or find projects by skill. <Link to={portfolioRoutes.documentation}>Read the command documentation</Link>.</p>
       </header>
-      <noscript><p>Enable JavaScript to type commands, or use the links in <a href={portfolioRoutes.documentation}>Documentation</a>.</p></noscript>
+      <noscript><p>Enable JavaScript to type commands, or use the links in <Link to={portfolioRoutes.documentation}>Documentation</Link>.</p></noscript>
     </main>
   )
 }
@@ -270,7 +273,7 @@ export function DocumentationPage() {
     <main className="portfolio-page">
       <header className="portfolio-page-intro">
         <h1>OS Analytics Documentation</h1>
-        <p>The terminal at the bottom of every page opens the same <a href={portfolioRoutes['os-analytics']}>OS Analytics overview</a>, feature walkthroughs, and diagrams linked here. Use a feature title or its command name.</p>
+        <p>The terminal at the bottom of every page opens the same <Link to={portfolioRoutes['os-analytics']}>OS Analytics overview</Link>, feature walkthroughs, and diagrams linked here. Use a feature title or its command name.</p>
       </header>
       <section className="portfolio-page-intro" aria-labelledby="commands-title">
         <h2 id="commands-title">Commands</h2>

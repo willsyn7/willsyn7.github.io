@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { line, symbol, symbolCircle, symbolDiamond } from 'd3-shape'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { projects } from '../data/projects'
@@ -67,7 +68,7 @@ export default function ExperienceTimeline() {
                 <h3>{osAnalytics.name}</h3>
                 <p>Software Engineer · United States (Remote)</p>
                 <p className="experience-summary">{osAnalytics.description}</p>
-                <a className="portfolio-feature-link" href={osAnalytics.portfolioHref}>View system architecture</a>
+                <Link className="portfolio-feature-link" to={portfolioRoutes['os-analytics']}>View system architecture</Link>
               </div>
             </li>
           )}
@@ -78,7 +79,7 @@ export default function ExperienceTimeline() {
               <h3>{education.university}</h3>
               <p>{education.school} · {education.location}</p>
               <p>{education.degree}</p>
-              <a className="portfolio-feature-link" href={portfolioRoutes.education}>View education</a>
+              <Link className="portfolio-feature-link" to={portfolioRoutes.education}>View education</Link>
             </div>
           </li>
         </ol>

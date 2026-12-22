@@ -33,6 +33,14 @@ const pageMetadata: Partial<Record<PortfolioRoute, { title: string; description:
     title: 'Saw Yan Naing | Portfolio',
     description: 'Software engineering portfolio for Saw Yan Naing, with a professional summary, OS Analytics work, personal projects, and education.',
   },
+  [portfolioRoutes.hobbies]: {
+    title: 'Hobbies',
+    description: 'What Saw Yan Naing enjoys outside of work, from video games and sports to building applications.',
+  },
+  [portfolioRoutes.games]: {
+    title: 'Favorite Games',
+    description: 'Saw Yan Naing’s favorite strategy, action, action RPG, and role-playing games.',
+  },
   [portfolioRoutes.projects]: {
     title: 'Projects',
     description: 'Personal software projects by Saw Yan Naing, with descriptions, technologies, and source code links.',
