@@ -203,7 +203,7 @@ function MapCanvas({ activePath }: { activePath: string[] }) {
 
 export default function PortfolioMinimap({ route }: { route: PortfolioRoute }) {
   const [open, setOpen] = useState(false)
-  const [large, setLarge] = useState(false)
+  const [large, setLarge] = useState(true)
   const { hash } = useLocation()
   // URL fragments are unavailable when generating the initial HTML.
   const [mounted, setMounted] = useState(false)
