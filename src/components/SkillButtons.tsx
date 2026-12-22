@@ -1,11 +1,8 @@
-import { Link, useLocation } from 'react-router'
 import { skills } from '../data/skills'
-import { portfolioRoutes } from '../data/routes'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import { toggleSkill } from '../store/projectsSlice'
 
 export default function SkillButtons({ filtersProjects }: { filtersProjects: boolean }) {
-  const { search } = useLocation()
   const dispatch = useAppDispatch()
   const selectedSkills = useAppSelector((state) => state.projects.selectedSkills)
 
@@ -30,7 +27,6 @@ export default function SkillButtons({ filtersProjects }: { filtersProjects: boo
           )
         })}
       </div>
-      <Link className="sidebar-projects-link portfolio-feature-link" to={filtersProjects ? `${search}#projects` : portfolioRoutes.projects}>View projects</Link>
     </section>
   )
 }

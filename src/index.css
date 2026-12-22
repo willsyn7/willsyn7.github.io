@@ -285,17 +285,6 @@ p {
   font-style: normal;
 }
 
-.sidebar-nav a {
-  padding: 3px 0;
-  color: var(--text-muted);
-  text-decoration: none;
-}
-
-.sidebar-nav a:hover,
-.sidebar-nav a[aria-current='page'] {
-  color: var(--accent);
-}
-
 .sidebar-contact a {
   overflow-wrap: anywhere;
 }
@@ -488,11 +477,6 @@ main {
   border-color: var(--accent);
   background: var(--accent-bg);
   color: var(--accent);
-}
-
-.sidebar-projects-link {
-  justify-self: start;
-  font-size: 14px;
 }
 
 .project-box h3 {

@@ -1,13 +1,15 @@
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { useEffect, useRef } from 'react'
 import SocialLinks from './SocialLinks'
 import SkillButtons from './SkillButtons'
-import { portfolioRoutes } from '../data/routes'
+import { diagramAnchors, portfolioRoutes } from '../data/routes'
 import type { PortfolioRoute } from '../data/routes'
 import profilePhoto from '../../71RP-kGPKoL._AC_UF894,1000_QL80_.jpg'
 
 export default function Sidebar({ route }: { route: PortfolioRoute }) {
   const home = route === portfolioRoutes.home
+  const { search, hash } = useLocation()
+  const filtersProjects = home || route === portfolioRoutes.projects
   const controls = useRef<HTMLDetailsElement>(null)
 
   useEffect(() => {
@@ -46,10 +48,13 @@ export default function Sidebar({ route }: { route: PortfolioRoute }) {
       <details className="sidebar-controls" ref={controls} open>
         <summary>Pages and project filters</summary>
         <div className="sidebar-menu">
+          <SkillButtons filtersProjects={filtersProjects} />
           <nav className="sidebar-nav" aria-label="Portfolio pages">
-            <Link to={portfolioRoutes.documentation} aria-current={route === portfolioRoutes.documentation ? 'page' : undefined}>Documentation</Link>
+            <Link className="portfolio-feature-link" to={filtersProjects ? `${search}#projects` : portfolioRoutes.projects}>View projects</Link>
+            <Link className="portfolio-feature-link" to={`${portfolioRoutes['os-analytics']}#${diagramAnchors.system}`}
+              aria-current={route === portfolioRoutes['os-analytics'] && hash === `#${diagramAnchors.system}` ? 'location' : undefined}>View OS Analytics System</Link>
+            <Link className="portfolio-feature-link" to={portfolioRoutes.documentation} aria-current={route === portfolioRoutes.documentation ? 'page' : undefined}>Documentation</Link>
           </nav>
-          <SkillButtons filtersProjects={home || route === portfolioRoutes.projects} />
         </div>
       </details>
     </aside>
